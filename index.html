@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>南通市强峰新材料科技有限公司 - 光学镀膜材料专家</title>
+    <meta name="description" content="南通市强峰新材料科技有限公司，专业研发生产高纯光学镀膜材料：氧化铪、五氧化二钽、五氧化三钛、氟化物、硅铝混合物、二氧化硅等，服务于激光、光学、半导体行业。">
+    <style>
+        :root {
+            --primary: #0052A3;
+            --primary-dark: #003C7A;
+            --primary-light: #0070D8;
+            --accent: #00A3E0;
+            --gold: #C8963E;
+            --text: #2D3436;
+            --text-light: #636E72;
+            --bg: #FFFFFF;
+            --bg-light: #F5F7FA;
+            --bg-dark: #0A1628;
+            --border: #E0E6ED;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.12);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            border-bottom-color: var(--border);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: 0.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 15px;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text);
+            padding: 8px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 24px 100px;
+            background: linear-gradient(160deg, #F0F6FC 0%, #E8F0F8 30%, #DFEAF5 60%, #F0F6FC 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -100px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 82, 163, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -150px;
+            left: -150px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 163, 224, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 64px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 82, 163, 0.08);
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.25;
+            color: var(--text);
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 36px;
+            max-width: 520px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            box-shadow: 0 4px 16px rgba(0, 82, 163, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(0, 82, 163, 0.4);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image {
+            width: 380px;
+            height: 380px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, var(--primary), var(--accent), var(--primary-dark));
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .hero-icon-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            width: 280px;
+            height: 280px;
+        }
+
+        .hero-icon-item {
+            background: linear-gradient(135deg, var(--bg-light), #EEF3F9);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .hero-icon-item:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-icon-item .icon {
+            font-size: 36px;
+        }
+
+        .hero-icon-item .label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-light);
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 24px;
+        }
+
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: rgba(0, 82, 163, 0.08);
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-header p {
+            font-size: 17px;
+            color: var(--text-light);
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--bg);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, #E8F0F8, #D4E4F5);
+            border-radius: 24px;
+            padding: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+
+        .about-image-content {
+            text-align: center;
+        }
+
+        .about-image-content .big-icon {
+            font-size: 80px;
+            margin-bottom: 16px;
+        }
+
+        .about-image-content h3 {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .about-info h2 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            color: var(--text);
+        }
+
+        .about-info p {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 16px;
+            line-height: 1.9;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .stat-item {
+            background: var(--bg-light);
+            padding: 20px 24px;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--primary);
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        /* Products Section */
+        .products {
+            background: var(--bg-light);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-icon {
+            font-size: 42px;
+            margin-bottom: 16px;
+        }
+
+        .product-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .product-card .formula {
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-family: "Courier New", monospace;
+        }
+
+        .product-features {
+            list-style: none;
+        }
+
+        .product-features li {
+            font-size: 14px;
+            color: var(--text-light);
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .product-features li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-size: 8px;
+            top: 10px;
+        }
+
+        /* Advantages Section */
+        .advantages {
+            background: var(--bg);
+        }
+
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .advantage-item {
+            text-align: center;
+            padding: 36px 20px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            background: white;
+            border: 1px solid var(--border);
+        }
+
+        .advantage-item:hover {
+            box-shadow: var(--shadow);
+            border-color: transparent;
+        }
+
+        .advantage-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .advantage-item h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .advantage-item p {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Applications */
+        .applications {
+            background: linear-gradient(135deg, var(--bg-dark), #0D2137);
+            color: white;
+        }
+
+        .applications .section-header h2 {
+            color: white;
+        }
+
+        .applications .section-header p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .applications .section-badge {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--accent);
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .app-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .app-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .app-icon {
+            font-size: 44px;
+            margin-bottom: 16px;
+        }
+
+        .app-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .app-card p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.65);
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--bg-light);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        .contact-info p {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-details li {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .contact-details .contact-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .contact-details .detail-label {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 2px;
+        }
+
+        .contact-details .detail-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .contact-form {
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .contact-form h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--text);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            font-family: inherit;
+            transition: var(--transition);
+            background: var(--bg-light);
+            color: var(--text);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0, 82, 163, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 82, 163, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 64px 24px 32px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+        }
+
+        .footer-brand h3 {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-col a {
+            display: block;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 14px;
+            padding: 6px 0;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 48px auto 0;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Mobile Nav */
+        @media (max-width: 1024px) {
+            .stat-number {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                margin: 0 auto 36px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            nav {
+                display: none;
+            }
+
+            nav.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 24px;
+                border-bottom: 1px solid var(--border);
+                box-shadow: var(--shadow);
+                gap: 16px;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .advantage-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .app-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            section {
+                padding: 64px 20px;
+            }
+
+            .hero {
+                padding: 120px 20px 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .advantage-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">强</div>
+                <span class="logo-text">强峰新材料</span>
+            </a>
+            <nav id="nav">
+                <a href="#home" class="active">首页</a>
+                <a href="#about">关于我们</a>
+                <a href="#products">产品中心</a>
+                <a href="#advantages">技术优势</a>
+                <a href="#applications">应用领域</a>
+                <a href="#contact">联系我们</a>
+            </nav>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <div class="hero-badge">✦ 光学镀膜材料专业供应商</div>
+                <h1>精密光学镀膜<br><span>新材料解决方案</span></h1>
+                <p>南通市强峰新材料科技有限公司，专注高纯光学镀膜材料研发与生产，产品覆盖紫外至远红外全波段，服务全球光学与激光产业。</p>
+                <div class="hero-buttons">
+                    <a href="#products" class="btn btn-primary">查看产品 →</a>
+                    <a href="#contact" class="btn btn-outline">联系我们</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image">
+                    <div class="hero-icon-grid">
+                        <div class="hero-icon-item">
+                            <span class="icon">🔬</span>
+                            <span class="label">高纯材料</span>
+                        </div>
+                        <div class="hero-icon-item">
+                            <span class="icon">⚡</span>
+                            <span class="label">激光镀膜</span>
+                        </div>
+                        <div class="hero-icon-item">
+                            <span class="icon">🛡️</span>
+                            <span class="label">高损伤阈值</span>
+                        </div>
+                        <div class="hero-icon-item">
+                            <span class="icon">🌐</span>
+                            <span class="label">紫外-红外</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="section-inner">
+            <div class="about-grid">
+                <div class="about-image">
+                    <div class="about-image-content">
+                        <div class="big-icon">🏭</div>
+                        <h3>南通市强峰新材料科技有限公司</h3>
+                        <p style="color:#636E72;">Nantong Qiangfeng New Materials Technology Co., Ltd.</p>
+                    </div>
+                </div>
+                <div class="about-info">
+                    <h2>关于强峰新材</h2>
+                    <p>南通市强峰新材料科技有限公司位于江苏省南通市如皋市，是一家专注于高纯光学镀膜材料研发、生产和销售的高新技术企业。</p>
+                    <p>公司拥有先进的生产设备和严格的质量管理体系，产品涵盖高折射率材料、低折射率材料及特种光学薄膜材料，广泛服务于精密光学、激光加工、光通信、半导体等高端制造领域。</p>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number">99.99997%</div>
+                            <div class="stat-label">最高纯度等级</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">0.19-12μm</div>
+                            <div class="stat-label">透明波段覆盖</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">222nm</div>
+                            <div class="stat-label">深紫外AR镀膜支持</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">99.98%+</div>
+                            <div class="stat-label">266nm高反膜反射率</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-badge">核心产品</div>
+                <h2>光学镀膜材料产品系列</h2>
+                <p>覆盖高折射率与低折射率全系列，满足从深紫外到远红外的各类镀膜需求</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-icon">🔴</div>
+                    <h3>高纯氧化铪</h3>
+                    <div class="formula">HfO₂ · 高折射率材料</div>
+                    <ul class="product-features">
+                        <li>高折射率材料中激光损伤阈值最高</li>
+                        <li>极好的化学稳定性，质地坚硬，耐候性好</li>
+                        <li>更适合高功率激光薄膜</li>
+                        <li>222nm AR膜透过率可达80%以上</li>
+                        <li>266nm高反膜反射率高达99.98%以上</li>
+                        <li>高纯金属铪特有的金属杂质控制标准</li>
+                    </ul>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🟠</div>
+                    <h3>五氧化二钽</h3>
+                    <div class="formula">Ta₂O₅ · 高折射率材料</div>
+                    <ul class="product-features">
+                        <li>激光损伤阈值高，适用连续激光</li>
+                        <li>质地坚硬，耐腐蚀</li>
+                        <li>320nm更低吸收</li>
+                        <li>更高光洁度的薄膜表面</li>
+                        <li>搭配低折射率材料可实现R＜0.2%</li>
+                        <li>塑胶/金属/玻璃基板均有良好结合力</li>
+                    </ul>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🟣</div>
+                    <h3>高性能五氧化三钛</h3>
+                    <div class="formula">Ti₃O₅ · 高折射率材料</div>
+                    <ul class="product-features">
+                        <li>400nm无吸收</li>
+                        <li>相比常规Ti₃O₅应力更小</li>
+                        <li>镀膜过程稳定，喷溅更少</li>
+                        <li>更适合塑胶基板</li>
+                        <li>有效截止有害紫外线</li>
+                        <li>更好的镀膜重复性</li>
+                    </ul>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🔵</div>
+                    <h3>氟化镱</h3>
+                    <div class="formula">YbF₃ · 低折射率材料</div>
+                    <ul class="product-features">
+                        <li>n=1.50-1.55@550nm</li>
+                        <li>无喷溅和放气现象</li>
+                        <li>相比YbF₃应力更小</li>
+                        <li>透明范围：0.2μm-12μm</li>
+                        <li>建议基板温度＞150°C</li>
+                        <li>蒸发过程稳定可控</li>
+                    </ul>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🟢</div>
+                    <h3>氟化钇</h3>
+                    <div class="formula">YF₃ · 低折射率材料</div>
+                    <ul class="product-features">
+                        <li>n=1.47-1.52@550nm</li>
+                        <li>无喷溅和放气现象</li>
+                        <li>蒸发过程不失氟</li>
+                        <li>相比YF₃应力更小</li>
+                        <li>透明范围：0.19μm-12μm</li>
+                        <li>建议基板温度150°C-180°C</li>
+                    </ul>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">⚪</div>
+                    <h3>高纯二氧化硅</h3>
+                    <div class="formula">SiO₂ · 低折射率材料</div>
+                    <ul class="product-features">
+                        <li>适合紫外镀膜和激光镀膜</li>
+                        <li>羟基含量更低</li>
+                        <li>可用于塑胶基板保护膜</li>
+                        <li>纯度高达99.99997%</li>
+                        <li>蒸发过程稳定</li>
+                        <li>透明范围：0.19μm-12μm</li>
+                    </ul>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🔶</div>
+                    <h3>硅铝混合物</h3>
+                    <div class="formula">Si-Al Mix · 低折射率材料</div>
+                    <ul class="product-features">
+                        <li>更适合塑胶基板</li>
+                        <li>更好的防水性能</li>
+                        <li>更好的耐候性</li>
+                        <li>可通过双85测试（85℃/85% RH）</li>
+                        <li>折射率稳定可控</li>
+                        <li>优异的环境可靠性</li>
+                    </ul>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">💠</div>
+                    <h3>定制化镀膜材料</h3>
+                    <div class="formula">Customized · 按需定制</div>
+                    <ul class="product-features">
+                        <li>根据客户需求定制粒度规格</li>
+                        <li>支持不同纯度等级定制</li>
+                        <li>特殊掺杂材料开发</li>
+                        <li>混合材料配方研发</li>
+                        <li>小批量试制到大批量生产</li>
+                        <li>技术团队全程技术支持</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages -->
+    <section class="advantages" id="advantages">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-badge">技术优势</div>
+                <h2>为什么选择强峰新材</h2>
+                <p>我们以卓越的产品品质和专业的技术服务赢得客户信赖</p>
+            </div>
+            <div class="advantage-grid">
+                <div class="advantage-item">
+                    <div class="advantage-icon">🎯</div>
+                    <h4>高激光损伤阈值</h4>
+                    <p>产品经过严格测试，具备行业领先的激光损伤阈值，满足高功率激光应用需求</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-icon">🔬</div>
+                    <h4>超高纯度</h4>
+                    <p>二氧化硅纯度可达99.99997%，独特金属杂质控制标准确保薄膜质量</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-icon">🔄</div>
+                    <h4>稳定镀膜工艺</h4>
+                    <p>无喷溅、无放气，蒸发过程稳定可控，镀膜重复性优异</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-icon">🌡️</div>
+                    <h4>优异耐候性</h4>
+                    <p>产品通过双85测试，适应严苛环境，耐腐蚀、防水性能卓越</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-icon">📐</div>
+                    <h4>多基板适配</h4>
+                    <p>塑胶基板、金属基板、玻璃基板均有良好结合力，适用范围广</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-icon">📊</div>
+                    <h4>宽波段覆盖</h4>
+                    <p>透明范围覆盖0.19μm-12μm，从深紫外到远红外全波段支持</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-icon">⚙️</div>
+                    <h4>定制化服务</h4>
+                    <p>支持粒度、纯度、掺杂等参数定制，满足客户特殊工艺需求</p>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-icon">🤝</div>
+                    <h4>专业技术支持</h4>
+                    <p>经验丰富的技术团队，从选材到工艺优化提供全程技术服务</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications -->
+    <section class="applications" id="applications">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-badge">应用领域</div>
+                <h2>产品应用领域</h2>
+                <p>强峰新材的光学镀膜材料广泛应用于以下高端制造领域</p>
+            </div>
+            <div class="app-grid">
+                <div class="app-card">
+                    <div class="app-icon">⚡</div>
+                    <h4>高功率激光</h4>
+                    <p>高损伤阈值材料，适用于高功率激光器反射镜、输出镜及偏振镜等核心光学元件</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">📷</div>
+                    <h4>精密光学</h4>
+                    <p>紫外至红外波段光学镜头、滤光片、分光镜等精密光学元件的镀膜材料</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">💻</div>
+                    <h4>半导体</h4>
+                    <p>半导体制造设备中的光学窗口、反射镜及光刻系统中的高精度镀膜应用</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">📡</div>
+                    <h4>光通信</h4>
+                    <p>光纤通信器件中的增透膜、高反膜及滤波膜等关键薄膜材料</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">🛰️</div>
+                    <h4>航空航天</h4>
+                    <p>卫星光学载荷、红外探测系统中的耐候性镀膜材料，适应极端环境</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon">🩺</div>
+                    <h4>医疗光学</h4>
+                    <p>医疗激光设备、内窥镜、光学传感器等医疗器械中的精密镀膜应用</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-badge">联系我们</div>
+                <h2>期待与您合作</h2>
+                <p>如需产品咨询、技术交流或定制化需求，欢迎随时联系我们</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>联系方式</h2>
+                    <p>我们重视每一次沟通，专业团队将及时为您提供全方位的产品和技术支持服务。</p>
+                    <ul class="contact-details">
+                        <li>
+                            <div class="contact-icon">🏢</div>
+                            <div>
+                                <div class="detail-label">公司名称</div>
+                                <div class="detail-value">南通市强峰新材料科技有限公司</div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <div class="detail-label">公司地址</div>
+                                <div class="detail-value">江苏省南通市如皋市如城街道惠隆南路528号A区</div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="contact-icon">📧</div>
+                            <div>
+                                <div class="detail-label">电子邮箱</div>
+                                <div class="detail-value">ryan.yan@qf-mat.com</div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="contact-icon">📞</div>
+                            <div>
+                                <div class="detail-label">联系人电话</div>
+                                <div class="detail-value">15358649600 — 孙经理</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="contact-form">
+                    <h3>发送咨询信息</h3>
+                    <form id="contactForm" onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">姓名 / 公司名称</label>
+                            <input type="text" id="name" placeholder="请输入您的姓名或公司名称" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">电子邮箱</label>
+                            <input type="email" id="email" placeholder="请输入您的电子邮箱" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">联系电话</label>
+                            <input type="tel" id="phone" placeholder="请输入您的联系电话">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">咨询内容</label>
+                            <textarea id="message" placeholder="请描述您的需求，如产品规格、应用场景、技术要求等" required></textarea>
+                        </div>
+                        <button type="submit" class="form-submit">发送咨询 →</button>
+                    </form>
+                    <div id="formSuccess" style="display:none; text-align:center; padding:20px; color:var(--primary); font-weight:600;">
+                        ✓ 感谢您的咨询！我们会尽快与您联系。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <h3>强峰新材料</h3>
+                <p>南通市强峰新材料科技有限公司，专注高纯光学镀膜材料的研发与生产，致力于为全球光学与激光产业提供高品质材料解决方案。</p>
+            </div>
+            <div class="footer-col">
+                <h4>产品中心</h4>
+                <a href="#products">高纯氧化铪 HfO₂</a>
+                <a href="#products">五氧化二钽 Ta₂O₅</a>
+                <a href="#products">五氧化三钛 Ti₃O₅</a>
+                <a href="#products">氟化物系列</a>
+                <a href="#products">硅铝混合物</a>
+            </div>
+            <div class="footer-col">
+                <h4>快速链接</h4>
+                <a href="#about">关于我们</a>
+                <a href="#advantages">技术优势</a>
+                <a href="#applications">应用领域</a>
+                <a href="#contact">联系我们</a>
+            </div>
+            <div class="footer-col">
+                <h4>联系方式</h4>
+                <a>📍 江苏省南通市如皋市</a>
+                <a>📧 ryan.yan@qf-mat.com</a>
+                <a>🏢 如城街道惠隆南路528号A区</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 南通市强峰新材料科技有限公司. All Rights Reserved. | Nantong Qiangfeng New Materials Technology Co., Ltd.
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // Active nav link
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a');
+            let current = '';
+            sections.forEach(section => {
+                const top = section.offsetTop - 100;
+                if (window.scrollY >= top) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const nav = document.getElementById('nav');
+            nav.classList.toggle('open');
+        }
+
+        // Close mobile menu on link click
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav').classList.remove('open');
+            });
+        });
+
+        // Contact form submit
+        function handleSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+
+            // Basic validation
+            if (!name || !email || !message) {
+                alert('请填写必填字段');
+                return;
+            }
+
+            // Create mailto link as fallback (since we can't run a backend)
+            const subject = encodeURIComponent('产品咨询 - 来自 ' + name);
+            const body = encodeURIComponent(
+                '姓名/公司：' + name + '\n' +
+                '邮箱：' + email + '\n' +
+                '电话：' + phone + '\n' +
+                '咨询内容：\n' + message
+            );
+            window.location.href = 'mailto:ryan.yan@qf-mat.com?subject=' + subject + '&body=' + body;
+
+            // Show success message
+            document.getElementById('contactForm').style.display = 'none';
+            document.getElementById('formSuccess').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
