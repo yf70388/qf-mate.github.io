@@ -7,22 +7,23 @@
     <meta name="description" content="南通市强峰新材料科技有限公司，专业研发生产高纯光学镀膜材料：氧化铪、五氧化二钽、五氧化三钛、氟化物、硅铝混合物、二氧化硅等，服务于激光、光学、半导体行业。">
     <style>
         :root {
-            --primary: #0052A3;
-            --primary-dark: #003C7A;
-            --primary-light: #0070D8;
-            --accent: #00A3E0;
-            --gold: #C8963E;
-            --text: #2D3436;
-            --text-light: #636E72;
+            --primary: #1A5DBF;
+            --primary-dark: #0D3D8C;
+            --primary-light: #2E7BE0;
+            --accent: #00B8E6;
+            --gold: #D4A24C;
+            --text: #1E2A3A;
+            --text-light: #5A6B7E;
             --bg: #FFFFFF;
-            --bg-light: #F5F7FA;
-            --bg-dark: #0A1628;
-            --border: #E0E6ED;
-            --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
-            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.12);
-            --radius: 12px;
-            --radius-sm: 8px;
-            --transition: all 0.3s ease;
+            --bg-light: #F2F6FB;
+            --bg-warm: #FAFBFD;
+            --bg-dark: #0C1B2E;
+            --border: #DDE5EF;
+            --shadow: 0 6px 28px rgba(15, 40, 80, 0.07);
+            --shadow-lg: 0 12px 48px rgba(15, 40, 80, 0.11);
+            --radius: 14px;
+            --radius-sm: 10px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         * {
@@ -68,7 +69,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 72px;
+            height: 84px;
         }
 
         .logo {
@@ -92,10 +93,15 @@
         }
 
         .logo-img {
-            height: 48px;
+            height: 60px;
             width: auto;
             display: block;
             object-fit: contain;
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-img {
+            transform: scale(1.03);
         }
 
         .logo-text {
@@ -114,7 +120,7 @@
         nav a {
             text-decoration: none;
             color: var(--text-light);
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 500;
             transition: var(--transition);
             position: relative;
@@ -153,8 +159,8 @@
 
         /* Hero Section */
         .hero {
-            padding: 160px 24px 100px;
-            background: linear-gradient(160deg, #F0F6FC 0%, #E8F0F8 30%, #DFEAF5 60%, #F0F6FC 100%);
+            padding: 170px 24px 110px;
+            background: linear-gradient(165deg, #EDF4FC 0%, #E3EDF8 25%, #DDEAF5 50%, #E8F1FA 75%, #F0F6FC 100%);
             position: relative;
             overflow: hidden;
         }
@@ -166,7 +172,7 @@
             right: -100px;
             width: 600px;
             height: 600px;
-            background: radial-gradient(circle, rgba(0, 82, 163, 0.06) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(26, 93, 191, 0.08) 0%, transparent 70%);
             border-radius: 50%;
         }
 
@@ -177,7 +183,7 @@
             left: -150px;
             width: 500px;
             height: 500px;
-            background: radial-gradient(circle, rgba(0, 163, 224, 0.05) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(0, 184, 230, 0.07) 0%, transparent 70%);
             border-radius: 50%;
         }
 
@@ -197,22 +203,22 @@
 
         .hero-badge {
             display: inline-block;
-            background: rgba(0, 82, 163, 0.08);
+            background: rgba(26, 93, 191, 0.08);
             color: var(--primary);
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
-            padding: 6px 16px;
+            padding: 7px 18px;
             border-radius: 20px;
             margin-bottom: 24px;
             letter-spacing: 1px;
         }
 
         .hero h1 {
-            font-size: 48px;
+            font-size: 52px;
             font-weight: 800;
-            line-height: 1.25;
+            line-height: 1.22;
             color: var(--text);
-            margin-bottom: 20px;
+            margin-bottom: 22px;
             letter-spacing: -0.5px;
         }
 
@@ -224,11 +230,11 @@
         }
 
         .hero p {
-            font-size: 18px;
+            font-size: 19px;
             color: var(--text-light);
             margin-bottom: 36px;
             max-width: 520px;
-            line-height: 1.8;
+            line-height: 1.85;
         }
 
         .hero-buttons {
@@ -254,12 +260,12 @@
         .btn-primary {
             background: linear-gradient(135deg, var(--primary), var(--primary-light));
             color: white;
-            box-shadow: 0 4px 16px rgba(0, 82, 163, 0.3);
+            box-shadow: 0 4px 16px rgba(26, 93, 191, 0.3);
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 24px rgba(0, 82, 163, 0.4);
+            box-shadow: 0 6px 24px rgba(26, 93, 191, 0.4);
         }
 
         .btn-outline {
@@ -312,7 +318,7 @@
         }
 
         .hero-icon-item {
-            background: linear-gradient(135deg, var(--bg-light), #EEF3F9);
+            background: linear-gradient(135deg, var(--bg-light), #E6EEF7);
             border-radius: 16px;
             display: flex;
             flex-direction: column;
@@ -356,18 +362,18 @@
 
         .section-badge {
             display: inline-block;
-            background: rgba(0, 82, 163, 0.08);
+            background: rgba(26, 93, 191, 0.08);
             color: var(--primary);
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
-            padding: 6px 16px;
+            padding: 7px 18px;
             border-radius: 20px;
             margin-bottom: 16px;
             letter-spacing: 1px;
         }
 
         .section-header h2 {
-            font-size: 36px;
+            font-size: 40px;
             font-weight: 800;
             color: var(--text);
             margin-bottom: 16px;
@@ -375,15 +381,16 @@
         }
 
         .section-header p {
-            font-size: 17px;
+            font-size: 18px;
             color: var(--text-light);
             max-width: 640px;
             margin: 0 auto;
+            line-height: 1.7;
         }
 
         /* About Section */
         .about {
-            background: var(--bg);
+            background: linear-gradient(180deg, var(--bg) 0%, var(--bg-warm) 100%);
         }
 
         .about-grid {
@@ -394,7 +401,7 @@
         }
 
         .about-image {
-            background: linear-gradient(135deg, #E8F0F8, #D4E4F5);
+            background: linear-gradient(135deg, #DDEAF7, #C9DDEF);
             border-radius: 24px;
             padding: 48px;
             display: flex;
@@ -419,14 +426,14 @@
         }
 
         .about-info h2 {
-            font-size: 32px;
+            font-size: 34px;
             font-weight: 800;
             margin-bottom: 24px;
             color: var(--text);
         }
 
         .about-info p {
-            font-size: 16px;
+            font-size: 17px;
             color: var(--text-light);
             margin-bottom: 16px;
             line-height: 1.9;
@@ -441,19 +448,25 @@
 
         .stat-item {
             background: var(--bg-light);
-            padding: 20px 24px;
+            padding: 22px 24px;
             border-radius: var(--radius);
             border-left: 4px solid var(--primary);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow);
         }
 
         .stat-number {
-            font-size: 28px;
+            font-size: 32px;
             font-weight: 800;
             color: var(--primary);
         }
 
         .stat-label {
-            font-size: 14px;
+            font-size: 15px;
             color: var(--text-light);
             margin-top: 4px;
         }
@@ -508,7 +521,7 @@
         }
 
         .product-card h3 {
-            font-size: 18px;
+            font-size: 19px;
             font-weight: 700;
             margin-bottom: 8px;
             color: var(--text);
@@ -527,9 +540,9 @@
         }
 
         .product-features li {
-            font-size: 14px;
+            font-size: 15px;
             color: var(--text-light);
-            padding: 6px 0;
+            padding: 7px 0;
             padding-left: 20px;
             position: relative;
             line-height: 1.6;
@@ -546,7 +559,7 @@
 
         /* Advantages Section */
         .advantages {
-            background: var(--bg);
+            background: linear-gradient(180deg, var(--bg-warm) 0%, var(--bg) 100%);
         }
 
         .advantage-grid {
@@ -575,21 +588,21 @@
         }
 
         .advantage-item h4 {
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 700;
             margin-bottom: 8px;
             color: var(--text);
         }
 
         .advantage-item p {
-            font-size: 14px;
+            font-size: 15px;
             color: var(--text-light);
             line-height: 1.7;
         }
 
         /* Applications */
         .applications {
-            background: linear-gradient(135deg, var(--bg-dark), #0D2137);
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #0F2438 50%, #0C1B2E 100%);
             color: white;
         }
 
@@ -633,13 +646,13 @@
         }
 
         .app-card h4 {
-            font-size: 18px;
+            font-size: 19px;
             font-weight: 700;
             margin-bottom: 8px;
         }
 
         .app-card p {
-            font-size: 14px;
+            font-size: 15px;
             color: rgba(255, 255, 255, 0.65);
             line-height: 1.7;
         }
@@ -657,13 +670,13 @@
         }
 
         .contact-info h2 {
-            font-size: 32px;
+            font-size: 34px;
             font-weight: 800;
             margin-bottom: 24px;
         }
 
         .contact-info p {
-            font-size: 16px;
+            font-size: 17px;
             color: var(--text-light);
             margin-bottom: 32px;
             line-height: 1.8;
@@ -695,13 +708,13 @@
         }
 
         .contact-details .detail-label {
-            font-size: 13px;
+            font-size: 14px;
             color: var(--text-light);
             margin-bottom: 2px;
         }
 
         .contact-details .detail-value {
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 600;
             color: var(--text);
         }
@@ -715,7 +728,7 @@
         }
 
         .contact-form h3 {
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 700;
             margin-bottom: 24px;
             color: var(--text);
@@ -727,7 +740,7 @@
 
         .form-group label {
             display: block;
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 600;
             margin-bottom: 8px;
             color: var(--text);
@@ -736,10 +749,10 @@
         .form-group input,
         .form-group textarea {
             width: 100%;
-            padding: 12px 16px;
+            padding: 13px 16px;
             border: 1.5px solid var(--border);
             border-radius: var(--radius-sm);
-            font-size: 15px;
+            font-size: 16px;
             font-family: inherit;
             transition: var(--transition);
             background: var(--bg-light);
@@ -751,7 +764,7 @@
             outline: none;
             border-color: var(--primary);
             background: white;
-            box-shadow: 0 0 0 3px rgba(0, 82, 163, 0.1);
+            box-shadow: 0 0 0 3px rgba(26, 93, 191, 0.1);
         }
 
         .form-group textarea {
@@ -774,7 +787,7 @@
 
         .form-submit:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 16px rgba(0, 82, 163, 0.3);
+            box-shadow: 0 4px 16px rgba(26, 93, 191, 0.3);
         }
 
         /* Footer */
@@ -794,19 +807,19 @@
 
         .footer-brand h3 {
             color: white;
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 700;
             margin-bottom: 12px;
         }
 
         .footer-brand p {
-            font-size: 14px;
+            font-size: 15px;
             line-height: 1.8;
         }
 
         .footer-col h4 {
             color: white;
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 700;
             margin-bottom: 20px;
         }
@@ -815,7 +828,7 @@
             display: block;
             color: rgba(255, 255, 255, 0.6);
             text-decoration: none;
-            font-size: 14px;
+            font-size: 15px;
             padding: 6px 0;
             transition: var(--transition);
         }
@@ -830,14 +843,14 @@
             padding-top: 24px;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             text-align: center;
-            font-size: 13px;
+            font-size: 14px;
             color: rgba(255, 255, 255, 0.4);
         }
 
         /* Mobile Nav */
         @media (max-width: 1024px) {
             .stat-number {
-                font-size: 22px;
+                font-size: 26px;
             }
         }
 
@@ -848,7 +861,7 @@
             }
 
             .hero h1 {
-                font-size: 32px;
+                font-size: 34px;
             }
 
             .hero p {
@@ -871,7 +884,7 @@
                 display: flex;
                 flex-direction: column;
                 position: absolute;
-                top: 72px;
+                top: 84px;
                 left: 0;
                 right: 0;
                 background: white;
