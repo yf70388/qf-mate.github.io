@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>南通市强峰新材料科技有限公司 - 光学镀膜材料专家</title>
+    <title>南通市强峰新材料科技有限公司 - 光学镀膜材料专家 | Nantong Qiangfeng New Materials</title>
     <meta name="description" content="南通市强峰新材料科技有限公司，专业研发生产高纯光学镀膜材料：氧化铪、五氧化二钽、五氧化三钛、氟化物、硅铝混合物、二氧化硅等，服务于激光、光学、半导体行业。">
     <style>
         :root {
@@ -44,6 +44,21 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        /* English mode font adjustments */
+        body.lang-en {
+            font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        body.lang-en .hero h1 { font-size: 46px; }
+        body.lang-en .section-header h2 { font-size: 36px; }
+        body.lang-en .about-info h2,
+        body.lang-en .contact-info h2 { font-size: 30px; }
+        body.lang-en .hero p { font-size: 18px; }
+        body.lang-en .section-header p { font-size: 17px; }
+        body.lang-en nav a { font-size: 15px; }
+        body.lang-en .stat-number { font-size: 28px; }
+        body.lang-en .about-info p { font-size: 16px; }
+        body.lang-en .contact-info p { font-size: 16px; }
+
         /* Header */
         header {
             position: fixed;
@@ -70,6 +85,7 @@
             align-items: center;
             justify-content: space-between;
             height: 84px;
+            gap: 20px;
         }
 
         .logo {
@@ -77,19 +93,6 @@
             align-items: center;
             gap: 12px;
             text-decoration: none;
-        }
-
-        .logo-icon {
-            width: 42px;
-            height: 42px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 20px;
-            font-weight: 700;
         }
 
         .logo-img {
@@ -104,11 +107,10 @@
             transform: scale(1.03);
         }
 
-        .logo-text {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--text);
-            letter-spacing: 0.5px;
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 28px;
         }
 
         nav {
@@ -145,6 +147,41 @@
         nav a:hover::after,
         nav a.active::after {
             width: 100%;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            display: inline-flex;
+            align-items: center;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 3px;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-light);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: 0.5px;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 8px rgba(26, 93, 191, 0.3);
+        }
+
+        .lang-btn:not(.active):hover {
+            color: var(--primary);
         }
 
         .mobile-menu-btn {
@@ -894,6 +931,10 @@
                 gap: 16px;
             }
 
+            nav.open ~ .lang-toggle {
+                display: none;
+            }
+
             .mobile-menu-btn {
                 display: block;
             }
@@ -929,6 +970,10 @@
             .hero {
                 padding: 120px 20px 60px;
             }
+
+            .lang-toggle {
+                margin-left: auto;
+            }
         }
 
         @media (max-width: 480px) {
@@ -954,14 +999,20 @@
             <a href="#" class="logo">
                 <img src="logo.png" alt="强峰新材料 QFM" class="logo-img">
             </a>
-            <nav id="nav">
-                <a href="#home" class="active">首页</a>
-                <a href="#about">关于我们</a>
-                <a href="#products">产品中心</a>
-                <a href="#advantages">技术优势</a>
-                <a href="#applications">应用领域</a>
-                <a href="#contact">联系我们</a>
-            </nav>
+            <div class="nav-wrapper">
+                <nav id="nav">
+                    <a href="#home" class="active" data-i18n="nav.home">首页</a>
+                    <a href="#about" data-i18n="nav.about">关于我们</a>
+                    <a href="#products" data-i18n="nav.products">产品中心</a>
+                    <a href="#advantages" data-i18n="nav.advantages">技术优势</a>
+                    <a href="#applications" data-i18n="nav.applications">应用领域</a>
+                    <a href="#contact" data-i18n="nav.contact">联系我们</a>
+                </nav>
+                <div class="lang-toggle">
+                    <button class="lang-btn active" id="langBtnZh" onclick="setLanguage('zh')">中</button>
+                    <button class="lang-btn" id="langBtnEn" onclick="setLanguage('en')">EN</button>
+                </div>
+            </div>
             <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
         </div>
     </header>
@@ -970,12 +1021,12 @@
     <section class="hero" id="home">
         <div class="hero-inner">
             <div class="hero-content">
-                <div class="hero-badge">✦ 光学镀膜材料专业供应商</div>
-                <h1>精密光学镀膜<br><span>新材料解决方案</span></h1>
-                <p>南通市强峰新材料科技有限公司，专注高纯光学镀膜材料研发与生产，产品覆盖紫外至远红外全波段，服务全球光学与激光产业。</p>
+                <div class="hero-badge" data-i18n="hero.badge">✦ 光学镀膜材料专业供应商</div>
+                <h1 data-i18n-html="hero.title">精密光学镀膜<br><span>新材料解决方案</span></h1>
+                <p data-i18n="hero.desc">南通市强峰新材料科技有限公司，专注高纯光学镀膜材料研发与生产，产品覆盖紫外至远红外全波段，服务全球光学与激光产业。</p>
                 <div class="hero-buttons">
-                    <a href="#products" class="btn btn-primary">查看产品 →</a>
-                    <a href="#contact" class="btn btn-outline">联系我们</a>
+                    <a href="#products" class="btn btn-primary" data-i18n="hero.btnProducts">查看产品 →</a>
+                    <a href="#contact" class="btn btn-outline" data-i18n="hero.btnContact">联系我们</a>
                 </div>
             </div>
             <div class="hero-visual">
@@ -983,19 +1034,19 @@
                     <div class="hero-icon-grid">
                         <div class="hero-icon-item">
                             <span class="icon">🔬</span>
-                            <span class="label">高纯材料</span>
+                            <span class="label" data-i18n="hero.icon1">高纯材料</span>
                         </div>
                         <div class="hero-icon-item">
                             <span class="icon">⚡</span>
-                            <span class="label">激光镀膜</span>
+                            <span class="label" data-i18n="hero.icon2">激光镀膜</span>
                         </div>
                         <div class="hero-icon-item">
                             <span class="icon">🛡️</span>
-                            <span class="label">高损伤阈值</span>
+                            <span class="label" data-i18n="hero.icon3">高损伤阈值</span>
                         </div>
                         <div class="hero-icon-item">
                             <span class="icon">🌐</span>
-                            <span class="label">紫外-红外</span>
+                            <span class="label" data-i18n="hero.icon4">紫外-红外</span>
                         </div>
                     </div>
                 </div>
@@ -1010,30 +1061,30 @@
                 <div class="about-image">
                     <div class="about-image-content">
                         <div class="big-icon">🏭</div>
-                        <h3>南通市强峰新材料科技有限公司</h3>
-                        <p style="color:#636E72;">Nantong Qiangfeng New Materials Technology Co., Ltd.</p>
+                        <h3 data-i18n="about.companyName">南通市强峰新材料科技有限公司</h3>
+                        <p style="color:#5A6B7E;" data-i18n="about.companyNameEn">Nantong Qiangfeng New Materials Technology Co., Ltd.</p>
                     </div>
                 </div>
                 <div class="about-info">
-                    <h2>关于强峰新材</h2>
-                    <p>南通市强峰新材料科技有限公司位于江苏省南通市如皋市，是一家专注于高纯光学镀膜材料研发、生产和销售的高新技术企业。</p>
-                    <p>公司拥有先进的生产设备和严格的质量管理体系，产品涵盖高折射率材料、低折射率材料及特种光学薄膜材料，广泛服务于精密光学、激光加工、光通信、半导体等高端制造领域。</p>
+                    <h2 data-i18n="about.title">关于强峰新材</h2>
+                    <p data-i18n="about.desc1">南通市强峰新材料科技有限公司位于江苏省南通市如皋市，是一家专注于高纯光学镀膜材料研发、生产和销售的高新技术企业。</p>
+                    <p data-i18n="about.desc2">公司拥有先进的生产设备和严格的质量管理体系，产品涵盖高折射率材料、低折射率材料及特种光学薄膜材料，广泛服务于精密光学、激光加工、光通信、半导体等高端制造领域。</p>
                     <div class="stats-grid">
                         <div class="stat-item">
                             <div class="stat-number">99.99997%</div>
-                            <div class="stat-label">最高纯度等级</div>
+                            <div class="stat-label" data-i18n="about.stat1">最高纯度等级</div>
                         </div>
                         <div class="stat-item">
                             <div class="stat-number">0.19-12μm</div>
-                            <div class="stat-label">透明波段覆盖</div>
+                            <div class="stat-label" data-i18n="about.stat2">透明波段覆盖</div>
                         </div>
                         <div class="stat-item">
                             <div class="stat-number">222nm</div>
-                            <div class="stat-label">深紫外AR镀膜支持</div>
+                            <div class="stat-label" data-i18n="about.stat3">深紫外AR镀膜支持</div>
                         </div>
                         <div class="stat-item">
                             <div class="stat-number">99.98%+</div>
-                            <div class="stat-label">266nm高反膜反射率</div>
+                            <div class="stat-label" data-i18n="about.stat4">266nm高反膜反射率</div>
                         </div>
                     </div>
                 </div>
@@ -1045,120 +1096,120 @@
     <section class="products" id="products">
         <div class="section-inner">
             <div class="section-header">
-                <div class="section-badge">核心产品</div>
-                <h2>光学镀膜材料产品系列</h2>
-                <p>覆盖高折射率与低折射率全系列，满足从深紫外到远红外的各类镀膜需求</p>
+                <div class="section-badge" data-i18n="products.badge">核心产品</div>
+                <h2 data-i18n="products.title">光学镀膜材料产品系列</h2>
+                <p data-i18n="products.desc">覆盖高折射率与低折射率全系列，满足从深紫外到远红外的各类镀膜需求</p>
             </div>
             <div class="product-grid">
                 <div class="product-card">
                     <div class="product-icon">🔴</div>
-                    <h3>高纯氧化铪</h3>
-                    <div class="formula">HfO₂ · 高折射率材料</div>
+                    <h3 data-i18n="products.p1.name">高纯氧化铪</h3>
+                    <div class="formula" data-i18n="products.p1.formula">HfO₂ · 高折射率材料</div>
                     <ul class="product-features">
-                        <li>高折射率材料中激光损伤阈值最高</li>
-                        <li>极好的化学稳定性，质地坚硬，耐候性好</li>
-                        <li>更适合高功率激光薄膜</li>
-                        <li>222nm AR膜透过率可达80%以上</li>
-                        <li>266nm高反膜反射率高达99.98%以上</li>
-                        <li>高纯金属铪特有的金属杂质控制标准</li>
+                        <li data-i18n="products.p1.f1">高折射率材料中激光损伤阈值最高</li>
+                        <li data-i18n="products.p1.f2">极好的化学稳定性，质地坚硬，耐候性好</li>
+                        <li data-i18n="products.p1.f3">更适合高功率激光薄膜</li>
+                        <li data-i18n="products.p1.f4">222nm AR膜透过率可达80%以上</li>
+                        <li data-i18n="products.p1.f5">266nm高反膜反射率高达99.98%以上</li>
+                        <li data-i18n="products.p1.f6">高纯金属铪特有的金属杂质控制标准</li>
                     </ul>
                 </div>
 
                 <div class="product-card">
                     <div class="product-icon">🟠</div>
-                    <h3>五氧化二钽</h3>
-                    <div class="formula">Ta₂O₅ · 高折射率材料</div>
+                    <h3 data-i18n="products.p2.name">五氧化二钽</h3>
+                    <div class="formula" data-i18n="products.p2.formula">Ta₂O₅ · 高折射率材料</div>
                     <ul class="product-features">
-                        <li>激光损伤阈值高，适用连续激光</li>
-                        <li>质地坚硬，耐腐蚀</li>
-                        <li>320nm更低吸收</li>
-                        <li>更高光洁度的薄膜表面</li>
-                        <li>搭配低折射率材料可实现R＜0.2%</li>
-                        <li>塑胶/金属/玻璃基板均有良好结合力</li>
+                        <li data-i18n="products.p2.f1">激光损伤阈值高，适用连续激光</li>
+                        <li data-i18n="products.p2.f2">质地坚硬，耐腐蚀</li>
+                        <li data-i18n="products.p2.f3">320nm更低吸收</li>
+                        <li data-i18n="products.p2.f4">更高光洁度的薄膜表面</li>
+                        <li data-i18n="products.p2.f5">搭配低折射率材料可实现R＜0.2%</li>
+                        <li data-i18n="products.p2.f6">塑胶/金属/玻璃基板均有良好结合力</li>
                     </ul>
                 </div>
 
                 <div class="product-card">
                     <div class="product-icon">🟣</div>
-                    <h3>高性能五氧化三钛</h3>
-                    <div class="formula">Ti₃O₅ · 高折射率材料</div>
+                    <h3 data-i18n="products.p3.name">高性能五氧化三钛</h3>
+                    <div class="formula" data-i18n="products.p3.formula">Ti₃O₅ · 高折射率材料</div>
                     <ul class="product-features">
-                        <li>400nm无吸收</li>
-                        <li>相比常规Ti₃O₅应力更小</li>
-                        <li>镀膜过程稳定，喷溅更少</li>
-                        <li>更适合塑胶基板</li>
-                        <li>有效截止有害紫外线</li>
-                        <li>更好的镀膜重复性</li>
+                        <li data-i18n="products.p3.f1">400nm无吸收</li>
+                        <li data-i18n="products.p3.f2">相比常规Ti₃O₅应力更小</li>
+                        <li data-i18n="products.p3.f3">镀膜过程稳定，喷溅更少</li>
+                        <li data-i18n="products.p3.f4">更适合塑胶基板</li>
+                        <li data-i18n="products.p3.f5">有效截止有害紫外线</li>
+                        <li data-i18n="products.p3.f6">更好的镀膜重复性</li>
                     </ul>
                 </div>
 
                 <div class="product-card">
                     <div class="product-icon">🔵</div>
-                    <h3>氟化镱</h3>
-                    <div class="formula">YbF₃ · 低折射率材料</div>
+                    <h3 data-i18n="products.p4.name">氟化镱</h3>
+                    <div class="formula" data-i18n="products.p4.formula">YbF₃ · 低折射率材料</div>
                     <ul class="product-features">
-                        <li>n=1.50-1.55@550nm</li>
-                        <li>无喷溅和放气现象</li>
-                        <li>相比YbF₃应力更小</li>
-                        <li>透明范围：0.2μm-12μm</li>
-                        <li>建议基板温度＞150°C</li>
-                        <li>蒸发过程稳定可控</li>
+                        <li data-i18n="products.p4.f1">n=1.50-1.55@550nm</li>
+                        <li data-i18n="products.p4.f2">无喷溅和放气现象</li>
+                        <li data-i18n="products.p4.f3">相比YbF₃应力更小</li>
+                        <li data-i18n="products.p4.f4">透明范围：0.2μm-12μm</li>
+                        <li data-i18n="products.p4.f5">建议基板温度＞150°C</li>
+                        <li data-i18n="products.p4.f6">蒸发过程稳定可控</li>
                     </ul>
                 </div>
 
                 <div class="product-card">
                     <div class="product-icon">🟢</div>
-                    <h3>氟化钇</h3>
-                    <div class="formula">YF₃ · 低折射率材料</div>
+                    <h3 data-i18n="products.p5.name">氟化钇</h3>
+                    <div class="formula" data-i18n="products.p5.formula">YF₃ · 低折射率材料</div>
                     <ul class="product-features">
-                        <li>n=1.47-1.52@550nm</li>
-                        <li>无喷溅和放气现象</li>
-                        <li>蒸发过程不失氟</li>
-                        <li>相比YF₃应力更小</li>
-                        <li>透明范围：0.19μm-12μm</li>
-                        <li>建议基板温度150°C-180°C</li>
+                        <li data-i18n="products.p5.f1">n=1.47-1.52@550nm</li>
+                        <li data-i18n="products.p5.f2">无喷溅和放气现象</li>
+                        <li data-i18n="products.p5.f3">蒸发过程不失氟</li>
+                        <li data-i18n="products.p5.f4">相比YF₃应力更小</li>
+                        <li data-i18n="products.p5.f5">透明范围：0.19μm-12μm</li>
+                        <li data-i18n="products.p5.f6">建议基板温度150°C-180°C</li>
                     </ul>
                 </div>
 
                 <div class="product-card">
                     <div class="product-icon">⚪</div>
-                    <h3>高纯二氧化硅</h3>
-                    <div class="formula">SiO₂ · 低折射率材料</div>
+                    <h3 data-i18n="products.p6.name">高纯二氧化硅</h3>
+                    <div class="formula" data-i18n="products.p6.formula">SiO₂ · 低折射率材料</div>
                     <ul class="product-features">
-                        <li>适合紫外镀膜和激光镀膜</li>
-                        <li>羟基含量更低</li>
-                        <li>可用于塑胶基板保护膜</li>
-                        <li>纯度高达99.99997%</li>
-                        <li>蒸发过程稳定</li>
-                        <li>透明范围：0.19μm-12μm</li>
+                        <li data-i18n="products.p6.f1">适合紫外镀膜和激光镀膜</li>
+                        <li data-i18n="products.p6.f2">羟基含量更低</li>
+                        <li data-i18n="products.p6.f3">可用于塑胶基板保护膜</li>
+                        <li data-i18n="products.p6.f4">纯度高达99.99997%</li>
+                        <li data-i18n="products.p6.f5">蒸发过程稳定</li>
+                        <li data-i18n="products.p6.f6">透明范围：0.19μm-12μm</li>
                     </ul>
                 </div>
 
                 <div class="product-card">
                     <div class="product-icon">🔶</div>
-                    <h3>硅铝混合物</h3>
-                    <div class="formula">Si-Al Mix · 低折射率材料</div>
+                    <h3 data-i18n="products.p7.name">硅铝混合物</h3>
+                    <div class="formula" data-i18n="products.p7.formula">Si-Al Mix · 低折射率材料</div>
                     <ul class="product-features">
-                        <li>更适合塑胶基板</li>
-                        <li>更好的防水性能</li>
-                        <li>更好的耐候性</li>
-                        <li>可通过双85测试（85℃/85% RH）</li>
-                        <li>折射率稳定可控</li>
-                        <li>优异的环境可靠性</li>
+                        <li data-i18n="products.p7.f1">更适合塑胶基板</li>
+                        <li data-i18n="products.p7.f2">更好的防水性能</li>
+                        <li data-i18n="products.p7.f3">更好的耐候性</li>
+                        <li data-i18n="products.p7.f4">可通过双85测试（85℃/85% RH）</li>
+                        <li data-i18n="products.p7.f5">折射率稳定可控</li>
+                        <li data-i18n="products.p7.f6">优异的环境可靠性</li>
                     </ul>
                 </div>
 
                 <div class="product-card">
                     <div class="product-icon">💠</div>
-                    <h3>定制化镀膜材料</h3>
-                    <div class="formula">Customized · 按需定制</div>
+                    <h3 data-i18n="products.p8.name">定制化镀膜材料</h3>
+                    <div class="formula" data-i18n="products.p8.formula">Customized · 按需定制</div>
                     <ul class="product-features">
-                        <li>根据客户需求定制粒度规格</li>
-                        <li>支持不同纯度等级定制</li>
-                        <li>特殊掺杂材料开发</li>
-                        <li>混合材料配方研发</li>
-                        <li>小批量试制到大批量生产</li>
-                        <li>技术团队全程技术支持</li>
+                        <li data-i18n="products.p8.f1">根据客户需求定制粒度规格</li>
+                        <li data-i18n="products.p8.f2">支持不同纯度等级定制</li>
+                        <li data-i18n="products.p8.f3">特殊掺杂材料开发</li>
+                        <li data-i18n="products.p8.f4">混合材料配方研发</li>
+                        <li data-i18n="products.p8.f5">小批量试制到大批量生产</li>
+                        <li data-i18n="products.p8.f6">技术团队全程技术支持</li>
                     </ul>
                 </div>
             </div>
@@ -1169,50 +1220,50 @@
     <section class="advantages" id="advantages">
         <div class="section-inner">
             <div class="section-header">
-                <div class="section-badge">技术优势</div>
-                <h2>为什么选择强峰新材</h2>
-                <p>我们以卓越的产品品质和专业的技术服务赢得客户信赖</p>
+                <div class="section-badge" data-i18n="adv.badge">技术优势</div>
+                <h2 data-i18n="adv.title">为什么选择强峰新材</h2>
+                <p data-i18n="adv.desc">我们以卓越的产品品质和专业的技术服务赢得客户信赖</p>
             </div>
             <div class="advantage-grid">
                 <div class="advantage-item">
                     <div class="advantage-icon">🎯</div>
-                    <h4>高激光损伤阈值</h4>
-                    <p>产品经过严格测试，具备行业领先的激光损伤阈值，满足高功率激光应用需求</p>
+                    <h4 data-i18n="adv.a1.title">高激光损伤阈值</h4>
+                    <p data-i18n="adv.a1.desc">产品经过严格测试，具备行业领先的激光损伤阈值，满足高功率激光应用需求</p>
                 </div>
                 <div class="advantage-item">
                     <div class="advantage-icon">🔬</div>
-                    <h4>超高纯度</h4>
-                    <p>二氧化硅纯度可达99.99997%，独特金属杂质控制标准确保薄膜质量</p>
+                    <h4 data-i18n="adv.a2.title">超高纯度</h4>
+                    <p data-i18n="adv.a2.desc">二氧化硅纯度可达99.99997%，独特金属杂质控制标准确保薄膜质量</p>
                 </div>
                 <div class="advantage-item">
                     <div class="advantage-icon">🔄</div>
-                    <h4>稳定镀膜工艺</h4>
-                    <p>无喷溅、无放气，蒸发过程稳定可控，镀膜重复性优异</p>
+                    <h4 data-i18n="adv.a3.title">稳定镀膜工艺</h4>
+                    <p data-i18n="adv.a3.desc">无喷溅、无放气，蒸发过程稳定可控，镀膜重复性优异</p>
                 </div>
                 <div class="advantage-item">
                     <div class="advantage-icon">🌡️</div>
-                    <h4>优异耐候性</h4>
-                    <p>产品通过双85测试，适应严苛环境，耐腐蚀、防水性能卓越</p>
+                    <h4 data-i18n="adv.a4.title">优异耐候性</h4>
+                    <p data-i18n="adv.a4.desc">产品通过双85测试，适应严苛环境，耐腐蚀、防水性能卓越</p>
                 </div>
                 <div class="advantage-item">
                     <div class="advantage-icon">📐</div>
-                    <h4>多基板适配</h4>
-                    <p>塑胶基板、金属基板、玻璃基板均有良好结合力，适用范围广</p>
+                    <h4 data-i18n="adv.a5.title">多基板适配</h4>
+                    <p data-i18n="adv.a5.desc">塑胶基板、金属基板、玻璃基板均有良好结合力，适用范围广</p>
                 </div>
                 <div class="advantage-item">
                     <div class="advantage-icon">📊</div>
-                    <h4>宽波段覆盖</h4>
-                    <p>透明范围覆盖0.19μm-12μm，从深紫外到远红外全波段支持</p>
+                    <h4 data-i18n="adv.a6.title">宽波段覆盖</h4>
+                    <p data-i18n="adv.a6.desc">透明范围覆盖0.19μm-12μm，从深紫外到远红外全波段支持</p>
                 </div>
                 <div class="advantage-item">
                     <div class="advantage-icon">⚙️</div>
-                    <h4>定制化服务</h4>
-                    <p>支持粒度、纯度、掺杂等参数定制，满足客户特殊工艺需求</p>
+                    <h4 data-i18n="adv.a7.title">定制化服务</h4>
+                    <p data-i18n="adv.a7.desc">支持粒度、纯度、掺杂等参数定制，满足客户特殊工艺需求</p>
                 </div>
                 <div class="advantage-item">
                     <div class="advantage-icon">🤝</div>
-                    <h4>专业技术支持</h4>
-                    <p>经验丰富的技术团队，从选材到工艺优化提供全程技术服务</p>
+                    <h4 data-i18n="adv.a8.title">专业技术支持</h4>
+                    <p data-i18n="adv.a8.desc">经验丰富的技术团队，从选材到工艺优化提供全程技术服务</p>
                 </div>
             </div>
         </div>
@@ -1222,40 +1273,40 @@
     <section class="applications" id="applications">
         <div class="section-inner">
             <div class="section-header">
-                <div class="section-badge">应用领域</div>
-                <h2>产品应用领域</h2>
-                <p>强峰新材的光学镀膜材料广泛应用于以下高端制造领域</p>
+                <div class="section-badge" data-i18n="app.badge">应用领域</div>
+                <h2 data-i18n="app.title">产品应用领域</h2>
+                <p data-i18n="app.desc">强峰新材的光学镀膜材料广泛应用于以下高端制造领域</p>
             </div>
             <div class="app-grid">
                 <div class="app-card">
                     <div class="app-icon">⚡</div>
-                    <h4>高功率激光</h4>
-                    <p>高损伤阈值材料，适用于高功率激光器反射镜、输出镜及偏振镜等核心光学元件</p>
+                    <h4 data-i18n="app.a1.title">高功率激光</h4>
+                    <p data-i18n="app.a1.desc">高损伤阈值材料，适用于高功率激光器反射镜、输出镜及偏振镜等核心光学元件</p>
                 </div>
                 <div class="app-card">
                     <div class="app-icon">📷</div>
-                    <h4>精密光学</h4>
-                    <p>紫外至红外波段光学镜头、滤光片、分光镜等精密光学元件的镀膜材料</p>
+                    <h4 data-i18n="app.a2.title">精密光学</h4>
+                    <p data-i18n="app.a2.desc">紫外至红外波段光学镜头、滤光片、分光镜等精密光学元件的镀膜材料</p>
                 </div>
                 <div class="app-card">
                     <div class="app-icon">💻</div>
-                    <h4>半导体</h4>
-                    <p>半导体制造设备中的光学窗口、反射镜及光刻系统中的高精度镀膜应用</p>
+                    <h4 data-i18n="app.a3.title">半导体</h4>
+                    <p data-i18n="app.a3.desc">半导体制造设备中的光学窗口、反射镜及光刻系统中的高精度镀膜应用</p>
                 </div>
                 <div class="app-card">
                     <div class="app-icon">📡</div>
-                    <h4>光通信</h4>
-                    <p>光纤通信器件中的增透膜、高反膜及滤波膜等关键薄膜材料</p>
+                    <h4 data-i18n="app.a4.title">光通信</h4>
+                    <p data-i18n="app.a4.desc">光纤通信器件中的增透膜、高反膜及滤波膜等关键薄膜材料</p>
                 </div>
                 <div class="app-card">
                     <div class="app-icon">🛰️</div>
-                    <h4>航空航天</h4>
-                    <p>卫星光学载荷、红外探测系统中的耐候性镀膜材料，适应极端环境</p>
+                    <h4 data-i18n="app.a5.title">航空航天</h4>
+                    <p data-i18n="app.a5.desc">卫星光学载荷、红外探测系统中的耐候性镀膜材料，适应极端环境</p>
                 </div>
                 <div class="app-card">
                     <div class="app-icon">🩺</div>
-                    <h4>医疗光学</h4>
-                    <p>医疗激光设备、内窥镜、光学传感器等医疗器械中的精密镀膜应用</p>
+                    <h4 data-i18n="app.a6.title">医疗光学</h4>
+                    <p data-i18n="app.a6.desc">医疗激光设备、内窥镜、光学传感器等医疗器械中的精密镀膜应用</p>
                 </div>
             </div>
         </div>
@@ -1265,68 +1316,68 @@
     <section class="contact" id="contact">
         <div class="section-inner">
             <div class="section-header">
-                <div class="section-badge">联系我们</div>
-                <h2>期待与您合作</h2>
-                <p>如需产品咨询、技术交流或定制化需求，欢迎随时联系我们</p>
+                <div class="section-badge" data-i18n="contact.badge">联系我们</div>
+                <h2 data-i18n="contact.title">期待与您合作</h2>
+                <p data-i18n="contact.desc">如需产品咨询、技术交流或定制化需求，欢迎随时联系我们</p>
             </div>
             <div class="contact-grid">
                 <div class="contact-info">
-                    <h2>联系方式</h2>
-                    <p>我们重视每一次沟通，专业团队将及时为您提供全方位的产品和技术支持服务。</p>
+                    <h2 data-i18n="contact.infoTitle">联系方式</h2>
+                    <p data-i18n="contact.infoDesc">我们重视每一次沟通，专业团队将及时为您提供全方位的产品和技术支持服务。</p>
                     <ul class="contact-details">
                         <li>
                             <div class="contact-icon">🏢</div>
                             <div>
-                                <div class="detail-label">公司名称</div>
-                                <div class="detail-value">南通市强峰新材料科技有限公司</div>
+                                <div class="detail-label" data-i18n="contact.company">公司名称</div>
+                                <div class="detail-value" data-i18n="contact.companyVal">南通市强峰新材料科技有限公司</div>
                             </div>
                         </li>
                         <li>
                             <div class="contact-icon">📍</div>
                             <div>
-                                <div class="detail-label">公司地址</div>
-                                <div class="detail-value">江苏省南通市如皋市如城街道惠隆南路528号A区</div>
+                                <div class="detail-label" data-i18n="contact.address">公司地址</div>
+                                <div class="detail-value" data-i18n="contact.addressVal">江苏省南通市如皋市如城街道惠隆南路528号A区</div>
                             </div>
                         </li>
                         <li>
                             <div class="contact-icon">📧</div>
                             <div>
-                                <div class="detail-label">电子邮箱</div>
+                                <div class="detail-label" data-i18n="contact.email">电子邮箱</div>
                                 <div class="detail-value">ryan.yan@qf-mat.com</div>
                             </div>
                         </li>
                         <li>
                             <div class="contact-icon">📞</div>
                             <div>
-                                <div class="detail-label">联系人电话</div>
-                                <div class="detail-value">15358649600 — 孙经理</div>
+                                <div class="detail-label" data-i18n="contact.phone">联系人电话</div>
+                                <div class="detail-value" data-i18n="contact.phoneVal">15358649600 — 孙经理</div>
                             </div>
                         </li>
                     </ul>
                 </div>
                 <div class="contact-form">
-                    <h3>发送咨询信息</h3>
+                    <h3 data-i18n="contact.formTitle">发送咨询信息</h3>
                     <form id="contactForm" onsubmit="handleSubmit(event)">
                         <div class="form-group">
-                            <label for="name">姓名 / 公司名称</label>
-                            <input type="text" id="name" placeholder="请输入您的姓名或公司名称" required>
+                            <label for="name" data-i18n="contact.formName">姓名 / 公司名称</label>
+                            <input type="text" id="name" data-i18n-ph="contact.formNamePh" placeholder="请输入您的姓名或公司名称" required>
                         </div>
                         <div class="form-group">
-                            <label for="email">电子邮箱</label>
-                            <input type="email" id="email" placeholder="请输入您的电子邮箱" required>
+                            <label for="email" data-i18n="contact.formEmail">电子邮箱</label>
+                            <input type="email" id="email" data-i18n-ph="contact.formEmailPh" placeholder="请输入您的电子邮箱" required>
                         </div>
                         <div class="form-group">
-                            <label for="phone">联系电话</label>
-                            <input type="tel" id="phone" placeholder="请输入您的联系电话">
+                            <label for="phone" data-i18n="contact.formPhone">联系电话</label>
+                            <input type="tel" id="phone" data-i18n-ph="contact.formPhonePh" placeholder="请输入您的联系电话">
                         </div>
                         <div class="form-group">
-                            <label for="message">咨询内容</label>
-                            <textarea id="message" placeholder="请描述您的需求，如产品规格、应用场景、技术要求等" required></textarea>
+                            <label for="message" data-i18n="contact.formMessage">咨询内容</label>
+                            <textarea id="message" data-i18n-ph="contact.formMessagePh" placeholder="请描述您的需求，如产品规格、应用场景、技术要求等" required></textarea>
                         </div>
-                        <button type="submit" class="form-submit">发送咨询 →</button>
+                        <button type="submit" class="form-submit" data-i18n="contact.formSubmit">发送咨询 →</button>
                     </form>
                     <div id="formSuccess" style="display:none; text-align:center; padding:20px; color:var(--primary); font-weight:600;">
-                        ✓ 感谢您的咨询！我们会尽快与您联系。
+                        <span data-i18n="contact.formSuccess">✓ 感谢您的咨询！我们会尽快与您联系。</span>
                     </div>
                 </div>
             </div>
@@ -1337,29 +1388,29 @@
     <footer>
         <div class="footer-inner">
             <div class="footer-brand">
-                <h3>强峰新材料</h3>
-                <p>南通市强峰新材料科技有限公司，专注高纯光学镀膜材料的研发与生产，致力于为全球光学与激光产业提供高品质材料解决方案。</p>
+                <h3 data-i18n="footer.brand">强峰新材料</h3>
+                <p data-i18n="footer.brandDesc">南通市强峰新材料科技有限公司，专注高纯光学镀膜材料的研发与生产，致力于为全球光学与激光产业提供高品质材料解决方案。</p>
             </div>
             <div class="footer-col">
-                <h4>产品中心</h4>
-                <a href="#products">高纯氧化铪 HfO₂</a>
-                <a href="#products">五氧化二钽 Ta₂O₅</a>
-                <a href="#products">五氧化三钛 Ti₃O₅</a>
-                <a href="#products">氟化物系列</a>
-                <a href="#products">硅铝混合物</a>
+                <h4 data-i18n="footer.products">产品中心</h4>
+                <a href="#products" data-i18n="footer.p1">高纯氧化铪 HfO₂</a>
+                <a href="#products" data-i18n="footer.p2">五氧化二钽 Ta₂O₅</a>
+                <a href="#products" data-i18n="footer.p3">五氧化三钛 Ti₃O₅</a>
+                <a href="#products" data-i18n="footer.p4">氟化物系列</a>
+                <a href="#products" data-i18n="footer.p5">硅铝混合物</a>
             </div>
             <div class="footer-col">
-                <h4>快速链接</h4>
-                <a href="#about">关于我们</a>
-                <a href="#advantages">技术优势</a>
-                <a href="#applications">应用领域</a>
-                <a href="#contact">联系我们</a>
+                <h4 data-i18n="footer.links">快速链接</h4>
+                <a href="#about" data-i18n="nav.about">关于我们</a>
+                <a href="#advantages" data-i18n="nav.advantages">技术优势</a>
+                <a href="#applications" data-i18n="nav.applications">应用领域</a>
+                <a href="#contact" data-i18n="nav.contact">联系我们</a>
             </div>
             <div class="footer-col">
-                <h4>联系方式</h4>
-                <a>📍 江苏省南通市如皋市</a>
+                <h4 data-i18n="footer.contactTitle">联系方式</h4>
+                <a data-i18n="footer.addr1">📍 江苏省南通市如皋市</a>
                 <a>📧 ryan.yan@qf-mat.com</a>
-                <a>🏢 如城街道惠隆南路528号A区</a>
+                <a data-i18n="footer.addr2">🏢 如城街道惠隆南路528号A区</a>
             </div>
         </div>
         <div class="footer-bottom">
@@ -1368,7 +1419,417 @@
     </footer>
 
     <script>
-        // Header scroll effect
+        // ===== Translations Dictionary =====
+        const translations = {
+            zh: {
+                'nav.home': '首页',
+                'nav.about': '关于我们',
+                'nav.products': '产品中心',
+                'nav.advantages': '技术优势',
+                'nav.applications': '应用领域',
+                'nav.contact': '联系我们',
+
+                'hero.badge': '✦ 光学镀膜材料专业供应商',
+                'hero.title': '精密光学镀膜<br><span>新材料解决方案</span>',
+                'hero.desc': '南通市强峰新材料科技有限公司，专注高纯光学镀膜材料研发与生产，产品覆盖紫外至远红外全波段，服务全球光学与激光产业。',
+                'hero.btnProducts': '查看产品 →',
+                'hero.btnContact': '联系我们',
+                'hero.icon1': '高纯材料',
+                'hero.icon2': '激光镀膜',
+                'hero.icon3': '高损伤阈值',
+                'hero.icon4': '紫外-红外',
+
+                'about.companyName': '南通市强峰新材料科技有限公司',
+                'about.companyNameEn': 'Nantong Qiangfeng New Materials Technology Co., Ltd.',
+                'about.title': '关于强峰新材',
+                'about.desc1': '南通市强峰新材料科技有限公司位于江苏省南通市如皋市，是一家专注于高纯光学镀膜材料研发、生产和销售的高新技术企业。',
+                'about.desc2': '公司拥有先进的生产设备和严格的质量管理体系，产品涵盖高折射率材料、低折射率材料及特种光学薄膜材料，广泛服务于精密光学、激光加工、光通信、半导体等高端制造领域。',
+                'about.stat1': '最高纯度等级',
+                'about.stat2': '透明波段覆盖',
+                'about.stat3': '深紫外AR镀膜支持',
+                'about.stat4': '266nm高反膜反射率',
+
+                'products.badge': '核心产品',
+                'products.title': '光学镀膜材料产品系列',
+                'products.desc': '覆盖高折射率与低折射率全系列，满足从深紫外到远红外的各类镀膜需求',
+                'products.p1.name': '高纯氧化铪',
+                'products.p1.formula': 'HfO₂ · 高折射率材料',
+                'products.p1.f1': '高折射率材料中激光损伤阈值最高',
+                'products.p1.f2': '极好的化学稳定性，质地坚硬，耐候性好',
+                'products.p1.f3': '更适合高功率激光薄膜',
+                'products.p1.f4': '222nm AR膜透过率可达80%以上',
+                'products.p1.f5': '266nm高反膜反射率高达99.98%以上',
+                'products.p1.f6': '高纯金属铪特有的金属杂质控制标准',
+                'products.p2.name': '五氧化二钽',
+                'products.p2.formula': 'Ta₂O₅ · 高折射率材料',
+                'products.p2.f1': '激光损伤阈值高，适用连续激光',
+                'products.p2.f2': '质地坚硬，耐腐蚀',
+                'products.p2.f3': '320nm更低吸收',
+                'products.p2.f4': '更高光洁度的薄膜表面',
+                'products.p2.f5': '搭配低折射率材料可实现R＜0.2%',
+                'products.p2.f6': '塑胶/金属/玻璃基板均有良好结合力',
+                'products.p3.name': '高性能五氧化三钛',
+                'products.p3.formula': 'Ti₃O₅ · 高折射率材料',
+                'products.p3.f1': '400nm无吸收',
+                'products.p3.f2': '相比常规Ti₃O₅应力更小',
+                'products.p3.f3': '镀膜过程稳定，喷溅更少',
+                'products.p3.f4': '更适合塑胶基板',
+                'products.p3.f5': '有效截止有害紫外线',
+                'products.p3.f6': '更好的镀膜重复性',
+                'products.p4.name': '氟化镱',
+                'products.p4.formula': 'YbF₃ · 低折射率材料',
+                'products.p4.f1': 'n=1.50-1.55@550nm',
+                'products.p4.f2': '无喷溅和放气现象',
+                'products.p4.f3': '相比YbF₃应力更小',
+                'products.p4.f4': '透明范围：0.2μm-12μm',
+                'products.p4.f5': '建议基板温度＞150°C',
+                'products.p4.f6': '蒸发过程稳定可控',
+                'products.p5.name': '氟化钇',
+                'products.p5.formula': 'YF₃ · 低折射率材料',
+                'products.p5.f1': 'n=1.47-1.52@550nm',
+                'products.p5.f2': '无喷溅和放气现象',
+                'products.p5.f3': '蒸发过程不失氟',
+                'products.p5.f4': '相比YF₃应力更小',
+                'products.p5.f5': '透明范围：0.19μm-12μm',
+                'products.p5.f6': '建议基板温度150°C-180°C',
+                'products.p6.name': '高纯二氧化硅',
+                'products.p6.formula': 'SiO₂ · 低折射率材料',
+                'products.p6.f1': '适合紫外镀膜和激光镀膜',
+                'products.p6.f2': '羟基含量更低',
+                'products.p6.f3': '可用于塑胶基板保护膜',
+                'products.p6.f4': '纯度高达99.99997%',
+                'products.p6.f5': '蒸发过程稳定',
+                'products.p6.f6': '透明范围：0.19μm-12μm',
+                'products.p7.name': '硅铝混合物',
+                'products.p7.formula': 'Si-Al Mix · 低折射率材料',
+                'products.p7.f1': '更适合塑胶基板',
+                'products.p7.f2': '更好的防水性能',
+                'products.p7.f3': '更好的耐候性',
+                'products.p7.f4': '可通过双85测试（85℃/85% RH）',
+                'products.p7.f5': '折射率稳定可控',
+                'products.p7.f6': '优异的环境可靠性',
+                'products.p8.name': '定制化镀膜材料',
+                'products.p8.formula': 'Customized · 按需定制',
+                'products.p8.f1': '根据客户需求定制粒度规格',
+                'products.p8.f2': '支持不同纯度等级定制',
+                'products.p8.f3': '特殊掺杂材料开发',
+                'products.p8.f4': '混合材料配方研发',
+                'products.p8.f5': '小批量试制到大批量生产',
+                'products.p8.f6': '技术团队全程技术支持',
+
+                'adv.badge': '技术优势',
+                'adv.title': '为什么选择强峰新材',
+                'adv.desc': '我们以卓越的产品品质和专业的技术服务赢得客户信赖',
+                'adv.a1.title': '高激光损伤阈值',
+                'adv.a1.desc': '产品经过严格测试，具备行业领先的激光损伤阈值，满足高功率激光应用需求',
+                'adv.a2.title': '超高纯度',
+                'adv.a2.desc': '二氧化硅纯度可达99.99997%，独特金属杂质控制标准确保薄膜质量',
+                'adv.a3.title': '稳定镀膜工艺',
+                'adv.a3.desc': '无喷溅、无放气，蒸发过程稳定可控，镀膜重复性优异',
+                'adv.a4.title': '优异耐候性',
+                'adv.a4.desc': '产品通过双85测试，适应严苛环境，耐腐蚀、防水性能卓越',
+                'adv.a5.title': '多基板适配',
+                'adv.a5.desc': '塑胶基板、金属基板、玻璃基板均有良好结合力，适用范围广',
+                'adv.a6.title': '宽波段覆盖',
+                'adv.a6.desc': '透明范围覆盖0.19μm-12μm，从深紫外到远红外全波段支持',
+                'adv.a7.title': '定制化服务',
+                'adv.a7.desc': '支持粒度、纯度、掺杂等参数定制，满足客户特殊工艺需求',
+                'adv.a8.title': '专业技术支持',
+                'adv.a8.desc': '经验丰富的技术团队，从选材到工艺优化提供全程技术服务',
+
+                'app.badge': '应用领域',
+                'app.title': '产品应用领域',
+                'app.desc': '强峰新材的光学镀膜材料广泛应用于以下高端制造领域',
+                'app.a1.title': '高功率激光',
+                'app.a1.desc': '高损伤阈值材料，适用于高功率激光器反射镜、输出镜及偏振镜等核心光学元件',
+                'app.a2.title': '精密光学',
+                'app.a2.desc': '紫外至红外波段光学镜头、滤光片、分光镜等精密光学元件的镀膜材料',
+                'app.a3.title': '半导体',
+                'app.a3.desc': '半导体制造设备中的光学窗口、反射镜及光刻系统中的高精度镀膜应用',
+                'app.a4.title': '光通信',
+                'app.a4.desc': '光纤通信器件中的增透膜、高反膜及滤波膜等关键薄膜材料',
+                'app.a5.title': '航空航天',
+                'app.a5.desc': '卫星光学载荷、红外探测系统中的耐候性镀膜材料，适应极端环境',
+                'app.a6.title': '医疗光学',
+                'app.a6.desc': '医疗激光设备、内窥镜、光学传感器等医疗器械中的精密镀膜应用',
+
+                'contact.badge': '联系我们',
+                'contact.title': '期待与您合作',
+                'contact.desc': '如需产品咨询、技术交流或定制化需求，欢迎随时联系我们',
+                'contact.infoTitle': '联系方式',
+                'contact.infoDesc': '我们重视每一次沟通，专业团队将及时为您提供全方位的产品和技术支持服务。',
+                'contact.company': '公司名称',
+                'contact.companyVal': '南通市强峰新材料科技有限公司',
+                'contact.address': '公司地址',
+                'contact.addressVal': '江苏省南通市如皋市如城街道惠隆南路528号A区',
+                'contact.email': '电子邮箱',
+                'contact.phone': '联系人电话',
+                'contact.phoneVal': '15358649600 — 孙经理',
+                'contact.formTitle': '发送咨询信息',
+                'contact.formName': '姓名 / 公司名称',
+                'contact.formNamePh': '请输入您的姓名或公司名称',
+                'contact.formEmail': '电子邮箱',
+                'contact.formEmailPh': '请输入您的电子邮箱',
+                'contact.formPhone': '联系电话',
+                'contact.formPhonePh': '请输入您的联系电话',
+                'contact.formMessage': '咨询内容',
+                'contact.formMessagePh': '请描述您的需求，如产品规格、应用场景、技术要求等',
+                'contact.formSubmit': '发送咨询 →',
+                'contact.formSuccess': '✓ 感谢您的咨询！我们会尽快与您联系。',
+
+                'footer.brand': '强峰新材料',
+                'footer.brandDesc': '南通市强峰新材料科技有限公司，专注高纯光学镀膜材料的研发与生产，致力于为全球光学与激光产业提供高品质材料解决方案。',
+                'footer.products': '产品中心',
+                'footer.p1': '高纯氧化铪 HfO₂',
+                'footer.p2': '五氧化二钽 Ta₂O₅',
+                'footer.p3': '五氧化三钛 Ti₃O₅',
+                'footer.p4': '氟化物系列',
+                'footer.p5': '硅铝混合物',
+                'footer.links': '快速链接',
+                'footer.contactTitle': '联系方式',
+                'footer.addr1': '📍 江苏省南通市如皋市',
+                'footer.addr2': '🏢 如城街道惠隆南路528号A区',
+
+                'form.alertEmpty': '请填写必填字段',
+                'form.mailSubject': '产品咨询 - 来自 ',
+                'form.mailName': '姓名/公司：',
+                'form.mailEmail': '邮箱：',
+                'form.mailPhone': '电话：',
+                'form.mailContent': '咨询内容：\n'
+            },
+
+            en: {
+                'nav.home': 'Home',
+                'nav.about': 'About Us',
+                'nav.products': 'Products',
+                'nav.advantages': 'Advantages',
+                'nav.applications': 'Applications',
+                'nav.contact': 'Contact',
+
+                'hero.badge': '✦ Professional Optical Coating Material Supplier',
+                'hero.title': 'Precision Optical Coating<br><span>Advanced Material Solutions</span>',
+                'hero.desc': 'Nantong Qiangfeng New Materials Technology Co., Ltd. specializes in R&D and production of high-purity optical coating materials, covering UV to far-infrared wavelengths, serving the global optical and laser industries.',
+                'hero.btnProducts': 'View Products →',
+                'hero.btnContact': 'Contact Us',
+                'hero.icon1': 'High Purity',
+                'hero.icon2': 'Laser Coating',
+                'hero.icon3': 'High Damage Threshold',
+                'hero.icon4': 'UV - IR Range',
+
+                'about.companyName': 'Nantong Qiangfeng New Materials Technology Co., Ltd.',
+                'about.companyNameEn': '南通市强峰新材料科技有限公司',
+                'about.title': 'About Qiangfeng',
+                'about.desc1': 'Nantong Qiangfeng New Materials Technology Co., Ltd. is located in Rugao City, Nantong, Jiangsu Province. It is a high-tech enterprise dedicated to the R&D, production, and sales of high-purity optical coating materials.',
+                'about.desc2': 'The company is equipped with advanced production facilities and a strict quality management system. Our products cover high-refractive-index materials, low-refractive-index materials, and specialty optical thin-film materials, widely serving precision optics, laser processing, optical communications, semiconductor, and other high-end manufacturing sectors.',
+                'about.stat1': 'Maximum Purity Grade',
+                'about.stat2': 'Transparent Range',
+                'about.stat3': 'DUV AR Coating Support',
+                'about.stat4': '266nm HR Reflectivity',
+
+                'products.badge': 'Core Products',
+                'products.title': 'Optical Coating Material Series',
+                'products.desc': 'Covering high and low refractive index series for all coating needs from DUV to far-IR',
+                'products.p1.name': 'High-Purity Hafnium Oxide',
+                'products.p1.formula': 'HfO₂ · High Refractive Index',
+                'products.p1.f1': 'Highest laser damage threshold among high-index materials',
+                'products.p1.f2': 'Excellent chemical stability, hard texture, good weatherability',
+                'products.p1.f3': 'Ideal for high-power laser thin films',
+                'products.p1.f4': '222nm AR coating transmittance >80%',
+                'products.p1.f5': '266nm HR coating reflectivity up to 99.98%+',
+                'products.p1.f6': 'Unique metal impurity control for high-purity hafnium',
+                'products.p2.name': 'Tantalum Pentoxide',
+                'products.p2.formula': 'Ta₂O₅ · High Refractive Index',
+                'products.p2.f1': 'High laser damage threshold, suitable for CW lasers',
+                'products.p2.f2': 'Hard texture, corrosion-resistant',
+                'products.p2.f3': 'Lower absorption at 320nm',
+                'products.p2.f4': 'Smoother thin-film surface',
+                'products.p2.f5': 'Achieves R<0.2% when paired with low-index materials',
+                'products.p2.f6': 'Excellent adhesion on plastic/metal/glass substrates',
+                'products.p3.name': 'High-Performance Tri-Titanium Pentoxide',
+                'products.p3.formula': 'Ti₃O₅ · High Refractive Index',
+                'products.p3.f1': 'Zero absorption at 400nm',
+                'products.p3.f2': 'Lower stress compared to standard Ti₃O₅',
+                'products.p3.f3': 'Stable coating process with less spattering',
+                'products.p3.f4': 'Better suited for plastic substrates',
+                'products.p3.f5': 'Effectively blocks harmful UV radiation',
+                'products.p3.f6': 'Superior coating reproducibility',
+                'products.p4.name': 'Ytterbium Fluoride',
+                'products.p4.formula': 'YbF₃ · Low Refractive Index',
+                'products.p4.f1': 'n=1.50-1.55@550nm',
+                'products.p4.f2': 'No spattering or outgassing',
+                'products.p4.f3': 'Lower stress compared to standard YbF₃',
+                'products.p4.f4': 'Transparent range: 0.2μm-12μm',
+                'products.p4.f5': 'Recommended substrate temp: >150°C',
+                'products.p4.f6': 'Stable and controllable evaporation',
+                'products.p5.name': 'Yttrium Fluoride',
+                'products.p5.formula': 'YF₃ · Low Refractive Index',
+                'products.p5.f1': 'n=1.47-1.52@550nm',
+                'products.p5.f2': 'No spattering or outgassing',
+                'products.p5.f3': 'No fluorine loss during evaporation',
+                'products.p5.f4': 'Lower stress compared to standard YF₃',
+                'products.p5.f5': 'Transparent range: 0.19μm-12μm',
+                'products.p5.f6': 'Recommended substrate temp: 150°C-180°C',
+                'products.p6.name': 'High-Purity Silicon Dioxide',
+                'products.p6.formula': 'SiO₂ · Low Refractive Index',
+                'products.p6.f1': 'Ideal for UV and laser coating applications',
+                'products.p6.f2': 'Lower hydroxyl content',
+                'products.p6.f3': 'Suitable for plastic substrate protective films',
+                'products.p6.f4': 'Purity up to 99.99997%',
+                'products.p6.f5': 'Stable evaporation process',
+                'products.p6.f6': 'Transparent range: 0.19μm-12μm',
+                'products.p7.name': 'Silicon-Aluminum Mixture',
+                'products.p7.formula': 'Si-Al Mix · Low Refractive Index',
+                'products.p7.f1': 'Better suited for plastic substrates',
+                'products.p7.f2': 'Superior water resistance',
+                'products.p7.f3': 'Excellent weatherability',
+                'products.p7.f4': 'Passes dual-85 test (85°C/85% RH)',
+                'products.p7.f5': 'Stable and controllable refractive index',
+                'products.p7.f6': 'Outstanding environmental reliability',
+                'products.p8.name': 'Customized Coating Materials',
+                'products.p8.formula': 'Customized · Tailored to Order',
+                'products.p8.f1': 'Custom particle size specifications',
+                'products.p8.f2': 'Various purity grades available',
+                'products.p8.f3': 'Special doped material development',
+                'products.p8.f4': 'Mixed material formulation R&D',
+                'products.p8.f5': 'From small-batch prototyping to mass production',
+                'products.p8.f6': 'Full technical support from our expert team',
+
+                'adv.badge': 'Technical Advantages',
+                'adv.title': 'Why Choose Qiangfeng',
+                'adv.desc': 'We earn customer trust through superior product quality and professional technical service',
+                'adv.a1.title': 'High Laser Damage Threshold',
+                'adv.a1.desc': 'Products undergo rigorous testing with industry-leading laser damage thresholds, meeting high-power laser application requirements',
+                'adv.a2.title': 'Ultra-High Purity',
+                'adv.a2.desc': 'Silicon dioxide purity reaches 99.99997%, with unique metal impurity control standards ensuring film quality',
+                'adv.a3.title': 'Stable Coating Process',
+                'adv.a3.desc': 'No spattering or outgassing, stable and controllable evaporation with excellent coating reproducibility',
+                'adv.a4.title': 'Excellent Weatherability',
+                'adv.a4.desc': 'Products pass dual-85 testing, withstand harsh environments with superior corrosion and water resistance',
+                'adv.a5.title': 'Multi-Substrate Compatibility',
+                'adv.a5.desc': 'Excellent adhesion on plastic, metal, and glass substrates for broad application range',
+                'adv.a6.title': 'Wide Wavelength Coverage',
+                'adv.a6.desc': 'Transparent range covers 0.19μm-12μm, supporting DUV to far-IR full spectrum',
+                'adv.a7.title': 'Customization Services',
+                'adv.a7.desc': 'Customizable particle size, purity, and doping parameters to meet specific process requirements',
+                'adv.a8.title': 'Professional Technical Support',
+                'adv.a8.desc': 'Experienced technical team providing end-to-end service from material selection to process optimization',
+
+                'app.badge': 'Applications',
+                'app.title': 'Product Applications',
+                'app.desc': 'Qiangfeng optical coating materials are widely used in the following high-end manufacturing sectors',
+                'app.a1.title': 'High-Power Lasers',
+                'app.a1.desc': 'High damage threshold materials for laser mirrors, output couplers, and polarizers in high-power laser systems',
+                'app.a2.title': 'Precision Optics',
+                'app.a2.desc': 'Coating materials for UV-to-IR lenses, filters, beam splitters, and other precision optical components',
+                'app.a3.title': 'Semiconductor',
+                'app.a3.desc': 'Optical windows, mirrors, and high-precision coatings for semiconductor manufacturing and lithography systems',
+                'app.a4.title': 'Optical Communications',
+                'app.a4.desc': 'AR coatings, HR coatings, and filter films for fiber-optic communication devices',
+                'app.a5.title': 'Aerospace',
+                'app.a5.desc': 'Weatherable coating materials for satellite optical payloads and IR detection systems in extreme environments',
+                'app.a6.title': 'Medical Optics',
+                'app.a6.desc': 'Precision coating applications for medical lasers, endoscopes, and optical sensors',
+
+                'contact.badge': 'Contact Us',
+                'contact.title': 'Looking Forward to Cooperation',
+                'contact.desc': 'For product inquiries, technical discussions, or custom requirements, feel free to contact us anytime',
+                'contact.infoTitle': 'Contact Information',
+                'contact.infoDesc': 'We value every communication. Our professional team will provide comprehensive product and technical support services promptly.',
+                'contact.company': 'Company Name',
+                'contact.companyVal': 'Nantong Qiangfeng New Materials Technology Co., Ltd.',
+                'contact.address': 'Company Address',
+                'contact.addressVal': 'Area A, No. 528 Huilong South Road, Rucheng Subdistrict, Rugao City, Nantong, Jiangsu Province, China',
+                'contact.email': 'Email',
+                'contact.phone': 'Contact Phone',
+                'contact.phoneVal': '15358649600 — Mr. Sun (Manager)',
+                'contact.formTitle': 'Send Inquiry',
+                'contact.formName': 'Name / Company',
+                'contact.formNamePh': 'Please enter your name or company name',
+                'contact.formEmail': 'Email',
+                'contact.formEmailPh': 'Please enter your email address',
+                'contact.formPhone': 'Phone',
+                'contact.formPhonePh': 'Please enter your phone number',
+                'contact.formMessage': 'Message',
+                'contact.formMessagePh': 'Please describe your needs, e.g. product specifications, applications, technical requirements',
+                'contact.formSubmit': 'Send Inquiry →',
+                'contact.formSuccess': '✓ Thank you for your inquiry! We will contact you shortly.',
+
+                'footer.brand': 'Qiangfeng Materials',
+                'footer.brandDesc': 'Nantong Qiangfeng New Materials Technology Co., Ltd. is dedicated to R&D and production of high-purity optical coating materials, committed to providing premium material solutions for the global optical and laser industries.',
+                'footer.products': 'Products',
+                'footer.p1': 'HfO₂ Hafnium Oxide',
+                'footer.p2': 'Ta₂O₅ Tantalum Pentoxide',
+                'footer.p3': 'Ti₃O₅ Titanium Pentoxide',
+                'footer.p4': 'Fluoride Series',
+                'footer.p5': 'Si-Al Mixture',
+                'footer.links': 'Quick Links',
+                'footer.contactTitle': 'Contact',
+                'footer.addr1': '📍 Rugao City, Nantong, Jiangsu',
+                'footer.addr2': '🏢 No. 528 Huilong South Rd, Area A',
+
+                'form.alertEmpty': 'Please fill in the required fields',
+                'form.mailSubject': 'Product Inquiry - from ',
+                'form.mailName': 'Name/Company: ',
+                'form.mailEmail': 'Email: ',
+                'form.mailPhone': 'Phone: ',
+                'form.mailContent': 'Message:\n'
+            }
+        };
+
+        // ===== Language Switching =====
+        function setLanguage(lang) {
+            document.body.classList.remove('lang-zh', 'lang-en');
+            document.body.classList.add('lang-' + lang);
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+            // Update text content
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key] !== undefined) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            // Update HTML content (for elements with <br> tags)
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (translations[lang][key] !== undefined) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Update placeholders
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const key = el.getAttribute('data-i18n-ph');
+                if (translations[lang][key] !== undefined) {
+                    el.placeholder = translations[lang][key];
+                }
+            });
+
+            // Update toggle button states
+            document.getElementById('langBtnZh').classList.toggle('active', lang === 'zh');
+            document.getElementById('langBtnEn').classList.toggle('active', lang === 'en');
+
+            // Save preference
+            try {
+                localStorage.setItem('qf-language', lang);
+            } catch(e) {}
+
+            // Update current language variable for form
+            currentLang = lang;
+        }
+
+        // ===== Init: load saved preference =====
+        let currentLang = 'zh';
+        (function initLang() {
+            let saved = 'zh';
+            try {
+                saved = localStorage.getItem('qf-language') || 'zh';
+            } catch(e) {}
+            setLanguage(saved);
+        })();
+
+        // ===== Header scroll effect =====
         window.addEventListener('scroll', () => {
             const header = document.getElementById('header');
             if (window.scrollY > 50) {
@@ -1395,7 +1856,7 @@
             });
         });
 
-        // Mobile menu toggle
+        // ===== Mobile menu toggle =====
         function toggleMenu() {
             const nav = document.getElementById('nav');
             nav.classList.toggle('open');
@@ -1408,7 +1869,7 @@
             });
         });
 
-        // Contact form submit
+        // ===== Contact form submit =====
         function handleSubmit(e) {
             e.preventDefault();
             const name = document.getElementById('name').value;
@@ -1416,23 +1877,20 @@
             const phone = document.getElementById('phone').value;
             const message = document.getElementById('message').value;
 
-            // Basic validation
             if (!name || !email || !message) {
-                alert('请填写必填字段');
+                alert(translations[currentLang]['form.alertEmpty']);
                 return;
             }
 
-            // Create mailto link as fallback (since we can't run a backend)
-            const subject = encodeURIComponent('产品咨询 - 来自 ' + name);
+            const subject = encodeURIComponent(translations[currentLang]['form.mailSubject'] + name);
             const body = encodeURIComponent(
-                '姓名/公司：' + name + '\n' +
-                '邮箱：' + email + '\n' +
-                '电话：' + phone + '\n' +
-                '咨询内容：\n' + message
+                translations[currentLang]['form.mailName'] + name + '\n' +
+                translations[currentLang]['form.mailEmail'] + email + '\n' +
+                translations[currentLang]['form.mailPhone'] + phone + '\n' +
+                translations[currentLang]['form.mailContent'] + message
             );
             window.location.href = 'mailto:ryan.yan@qf-mat.com?subject=' + subject + '&body=' + body;
 
-            // Show success message
             document.getElementById('contactForm').style.display = 'none';
             document.getElementById('formSuccess').style.display = 'block';
         }
